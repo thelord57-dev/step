@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار عامر – من A2 إلى B1</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2230;--mut:#667085;--pri:#2457d6;--ok:#1a8f4c;--bad:#c93a3a;--bd:#e3e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p,a.p{background:var(--pri);border-color:var(--pri);color:#fff}
+a.p{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:10px 14px;margin:8px 0}
+.day{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;text-align:start}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;direction:ltr}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.q{direction:ltr;text-align:left;font-size:1.05rem;margin:8px 0}
+.fc{text-align:center;font-size:1.6rem;padding:28px 8px;direction:ltr;width:100%}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri)}
+.row{display:flex;gap:8px}.row>button{flex:1}
+ol{padding-inline-start:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>مسار عامر – من A2 نحو B1</h1>
+<p class="mut">30 دقيقة يومياً: كلمات، قواعد، إملاء، ترتيب جمل، وقراءة واستماع</p>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let P={};try{P=JSON.parse(localStorage.getItem("amer_p")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("amer_p",JSON.stringify(P))}catch(e){}};
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const ROAD=["الروتين اليومي والمضارع البسيط","الماضي البسيط","المستقبل والأفعال المساعدة (can, must, should)","المقارنة والوصف","المضارع المستمر مقابل البسيط","المضارع التام (مقدمة)","الشرط (if) الأول","حروف الجر والأفعال المركبة","مهارات القراءة: الفكرة الرئيسية والاستنتاج","مراجعة قواعد B1","تدريب بنمط ستيب","مراجعة شاملة واختبار تجريبي"];
+const D=[
+{t:"الروتين اليومي",
+w:[["wake up","يستيقظ","⏰"],["breakfast","الفطور","🍳"],["brush","يفرّش","🪥"],["shower","يستحم","🚿"],["backpack","حقيبة المدرسة","🎒"],["bus","حافلة","🚌"],["neighbor","جار","🏘️"],["usually","عادةً","🕐"],["always","دائماً","♾️"],["early","مبكراً","🌅"]],
+g:"المضارع البسيط: نستخدمه للعادات اليومية. مع he / she / it نضيف s للفعل، ومع I / you / we / they لا نضيف.",
+ex:["He goes to school.","They play football."],
+q:[["He ___ to school every day.",["go","goes","going","gone"],1],["They ___ football on Fridays.",["plays","play","playing","is play"],1],["My mother ___ up at five.",["wake","wakeing","wakes","waking"],2],["I ___ breakfast at seven.",["has","have","having","haves"],1],["She ___ the bus to school.",["takes","take","taking","take's"],0],["We ___ in a small house.",["lives","living","live","lived"],2],["The sun ___ in the east.",["rise","rises","rising","rised"],1],["Ahmed and Sami ___ English on Mondays.",["study","studies","studying","studyes"],0]],
+r:[["Omar wakes up at six. He brushes his teeth and eats breakfast. Then he walks to school with his neighbor.",[["What does Omar do after breakfast?",["He sleeps","He walks to school","He plays","He cooks"],1],["Who goes with Omar?",["His brother","His teacher","His neighbor","Nobody"],2]]],["Sami always takes a shower in the morning. He never forgets his backpack. He usually catches the bus at seven.",[["What does Sami never forget?",["His backpack","His lunch","His phone","His book"],0],["How does Sami go to school?",["On foot","By bus","By car","By bike"],1]]]]},
+{t:"المدرسة والواجبات",
+w:[["lesson","درس","📖"],["homework","واجب","📝"],["teacher","معلّم","👩‍🏫"],["classroom","فصل دراسي","🏫"],["lunch","الغداء","🥪"],["sometimes","أحياناً","🔀"],["never","أبداً","🚫"],["often","غالباً","🔁"],["library","مكتبة","📚"],["quiet","هادئ","🤫"]],
+g:"ظروف التكرار (always, usually, often, sometimes, never) تأتي قبل الفعل، وبعد am / is / are.",
+ex:["She often reads.","He is never late."],
+q:[["She ___ reads in the library.",["is often","often","does often","oftens"],1],["He is ___ late.",["not never","nevers","never","no"],2],["They ___ do their homework after lunch.",["are usually","usuallys","usually are","usually"],3],["My teacher ___ gives us a quiz.",["is sometimes","sometimes","does sometimes","sometimeses"],1],["We are ___ happy in class.",["alway","always","all ways","allways"],1],["Ali ___ forgets his book.",["is never","doesn't never","never","never's"],2],["She ___ quiet in the library.",["always be","does always","always is","is always"],3],["I ___ eat lunch at school.",["usually","am usually","do usually","usually am"],0]],
+r:[["Nora has lunch at school. After school, she does her homework. Sometimes she helps her mother in the kitchen.",[["When does Nora do her homework?",["Before school","After school","At lunch","At night"],1],["Where does she help her mother?",["In the garden","In the library","In the kitchen","At school"],2]]],["The library is quiet. Students often read there. The teacher never allows loud talking.",[["Is the library loud?",["Yes, always","No, it is quiet","Sometimes","Often"],1],["What do students often do there?",["Sleep","Read","Play","Eat"],1]]]]},
+{t:"الأسرة والبيت",
+w:[["grandfather","جد","👴"],["uncle","عم / خال","👨"],["cousin","ابن العم","🧒"],["kitchen","مطبخ","🍽️"],["garden","حديقة","🌳"],["weekend","نهاية الأسبوع","📅"],["visit","يزور","🤝"],["together","معاً","👨‍👩‍👧"],["cook","يطبخ","🍲"],["clean","ينظّف","🧹"]],
+g:"السؤال والنفي في المضارع البسيط: نستخدم Do / Does للسؤال، و don't / doesn't للنفي، ويبقى الفعل بعدهما بدون s.",
+ex:["Does he like tea?","He doesn't like tea."],
+q:[["___ he like pizza?",["Do","Does","Is","Are"],1],["We ___ not watch TV in the morning.",["does","is","do","are"],2],["She doesn't ___ coffee.",["drinks","drink","drinking","drank"],1],["___ your cousins live near you?",["Does","Is","Do","Are"],2],["My uncle ___ not work on Fridays.",["do","does","is","are"],1],["___ you visit your grandfather?",["Does","Are","Is","Do"],3],["He doesn't ___ in the garden.",["plays","play","playing","played"],1],["They don't ___ English at home.",["speaks","speaking","speak","spoke"],2]],
+r:[["Khalid visits his grandfather every weekend. They drink tea in the garden and talk together.",[["How often does Khalid visit?",["Every day","Every weekend","Every month","Never"],1],["Where do they drink tea?",["In the kitchen","In the garden","At school","In the car"],1]]],["My uncle cooks on Fridays. My cousin helps him clean the kitchen. They don't eat before noon.",[["Who cooks on Fridays?",["My uncle","My cousin","My father","My teacher"],0],["What does the cousin do?",["Cooks","Sleeps","Helps clean the kitchen","Visits"],2]]]]},
+{t:"الصحة والغذاء",
+w:[["healthy","صحي","🥗"],["exercise","يمارس الرياضة","🏃"],["sleep","ينام","😴"],["vegetables","خضروات","🥕"],["fruit","فاكهة","🍎"],["water","ماء","💧"],["doctor","طبيب","🩺"],["tired","متعب","😩"],["strong","قوي","💪"],["habit","عادة","🔄"]],
+g:"أسئلة الاستفهام: ضع كلمة السؤال (What / Where / When / Why / How often) في البداية، ثم do أو does، ثم الفاعل، ثم الفعل.",
+ex:["Where does she live?","How often do you exercise?"],
+q:[["Where ___ she live?",["do","does","is","are"],1],["How often ___ you exercise?",["does","is","do","are"],2],["What ___ he eat for breakfast?",["do","does","is","are"],1],["___ do they go to bed?",["When","Who","Whose","Which"],0],["Why ___ she sleep early?",["do","does","is","are"],1],["Who ___ vegetables every day?",["eat","ate","eating","eats"],3],["How ___ water do you drink?",["many","often","much","long"],2],["My brother ___ tired in the evening.",["feel","feelings","feeling","feels"],3]],
+r:[["Faisal is healthy. He sleeps early and drinks water every day. He exercises three times a week, so he is strong.",[["Why is Faisal strong?",["He sleeps late","He exercises","He eats sweets","He studies"],1],["What does he drink?",["Juice","Milk","Water","Tea"],2]]],["Dr. Huda says fruit and vegetables are good for you. She also says people should visit the doctor when they feel tired.",[["What does Dr. Huda say is good?",["Fruit and vegetables","Sweets","Coffee","Cola"],0],["When should people visit the doctor?",["Every day","When they feel tired","Never","Only at night"],1]]]]},
+{t:"مراجعة الأسبوع",w:[],g:"",ex:[],q:[],r:[]}
+];
+const ALLW=[].concat(...D.map(d=>d.w));
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+let d=0,c=0,items=[],i=0,sc=0,lock=false;
+const esc=t=>t.replace(/"/g,"&quot;");
+function home(){
+ let h='<div class="card"><h2>الأسبوع 1: '+ROAD[0]+'</h2>';
+ D.forEach((x,k)=>{const v=P[k];h+=`<button class="day" onclick="begin(${k})"><span>اليوم ${k+1}: ${x.t}</span><span class="mut">${v==null?"":(v>=70?"✓ ":"")+v+"%"}</span></button>`});
+ h+='<p class="mut">النجاح في اليوم: 70% فأكثر. أعد اليوم إن لم تبلغها.</p></div>';
+ h+='<div class="card"><h2>خطة الـ12 أسبوعاً</h2><ol>';
+ ROAD.forEach(r=>h+=`<li>${r}</li>`);
+ h+='</ol><p class="mut">الأسابيع 2 إلى 12 تُضاف بعد مراجعة أسبوعك الأول.</p></div>';
+ $("#app").innerHTML=h}
+function begin(k){d=k;c=0;if(D[k].w.length)card();else quiz()}
+function card(){
+ const w=D[d].w[c];
+ $("#app").innerHTML=`<div class="card"><div class="mut">مفردات · ${c+1} من ${D[d].w.length}</div><div class="bar"><i style="width:${c/D[d].w.length*100}%"></i></div>
+ <div style="text-align:center;font-size:4rem;margin-top:10px">${w[2]}</div>
+ <button class="fc" onclick="rev()" id="f">${w[0]}<br><span class="mut" style="font-size:.9rem">اضغط لإظهار المعنى</span></button>
+ <button style="width:100%;margin:8px 0" onclick="say('${w[0]}')">🔊 استمع للنطق</button><p class="mut">استمع ثم كرّر الكلمة بصوت عالٍ ثلاث مرات.</p>
+ <div class="row"><button onclick="home()">خروج</button><button class="p" onclick="nextCard()">التالي</button></div></div>`;say(w[0])}
+function rev(){const w=D[d].w[c];$("#f").innerHTML=w[0]+'<br><span dir="rtl" style="font-size:1.2rem">'+w[1]+'</span>'}
+function nextCard(){c++;c<D[d].w.length?card():lesson()}
+function lesson(){
+ if(!D[d].g)return quiz();
+ let h=`<div class="card"><h2>درس القواعد</h2><p>${D[d].g}</p>`;
+ D[d].ex.forEach(e=>h+=`<button class="opt" onclick="say('${e}')">🔊 ${e}</button>`);
+ $("#app").innerHTML=h+'<button class="p" style="width:100%;margin-top:8px" onclick="quiz()">ابدأ الأسئلة</button></div>'}
+function vq(w){
+ if(Math.random()<.5){const o=sh([w[2]].concat(sh(ALLW.filter(x=>x[2]!==w[2])).slice(0,3).map(x=>x[2])));return{q:"Choose the picture: "+w[0],s:w[0],o,a:o.indexOf(w[2]),big:1}}
+ const o=sh([w[1]].concat(sh(ALLW.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])));return{q:"What does '"+w[0]+"' mean?",s:w[0],o,a:o.indexOf(w[1]),r:1}}
+let N=0,retry=false,miss=[];
+function hd(){return `<div class="mut">${retry?"إعادة الأخطاء · ":""}سؤال ${i+1} من ${items.length}</div><div class="bar"><i style="width:${i/items.length*100}%"></i></div>`}
+const inpS='width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;padding:10px;margin:8px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);direction:ltr';
+function quiz(){
+ items=[];
+ const has=D[d].w.length;
+ const W=has?D[d].w:sh(ALLW).slice(0,6);
+ const G=has?D[d].q:sh([].concat(...D.map(x=>x.q))).slice(0,10);
+ sh(W).forEach(w=>items.push({ty:"dict",w:w[0]}));
+ if(has){
+  sh(D[d].w).slice(0,5).forEach(w=>items.push(vq(w)));
+  sh([].concat(...D.slice(0,d).map(x=>x.w))).slice(0,3).forEach(w=>items.push(vq(w)));
+  D[d].q.forEach(x=>items.push({q:x[0],o:x[1],a:x[2]}));
+  D[d].r.forEach(t=>t[1].forEach(x=>items.push({q:x[0],o:x[1],a:x[2],t:t[0]})));
+ }else{
+  sh(ALLW).slice(0,10).forEach(w=>items.push(vq(w)));
+  G.forEach(x=>items.push({q:x[0],o:x[1],a:x[2]}));
+ }
+ sh(G.filter(x=>x[0].includes("___"))).slice(0,has?6:5).forEach(x=>{const a=x[0].replace("___",x[1][x[2]]);items.push({ty:"build",ans:a,ws:sh(a.split(" "))})});
+ ST={};N=items.length;i=0;sc=0;lock=false;retry=false;miss=[];ask()}
+function ask(){
+ const q=items[i];
+ if(q.ty==="dict")return askDict();
+ if(q.ty==="build"){q.sel=[];return askBuild()}
+ let h=`<div class="card">${hd()}`;
+ if(q.t)h+=`<div class="q" style="background:var(--bg);border-radius:10px;padding:10px">${q.t}</div><button onclick="say(items[i].t)">🔊 استمع للنص</button>`;
+ h+=`<div class="q">${q.q}</div>`;
+ if(!q.t)h+='<button onclick="say(items[i].s||items[i].q)">🔊 استمع</button>';
+ q.o.forEach((o,j)=>h+=`<button class="opt" ${q.r?'style="direction:rtl"':''} ${q.big?'style="font-size:2rem;text-align:center"':''} onclick="pick(${j})">${o}</button>`);
+ $("#app").innerHTML=h+'</div>'}
+function askDict(){
+ lock=false;
+ $("#app").innerHTML=`<div class="card">${hd()}<div class="q">إملاء: اكتب الكلمة التي تسمعها</div><button onclick="say(items[i].w)">🔊 استمع</button><input id="inp" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false" style="${inpS}"><button class="p" style="width:100%" onclick="chkDict()">تحقق</button><div id="fb"></div></div>`;
+ say(items[i].w)}
+function chkDict(){
+ if(lock)return;lock=true;
+ const q=items[i],ok=$("#inp").value.trim().toLowerCase()===q.w.toLowerCase();
+ $("#fb").innerHTML=ok?'<p style="color:var(--ok)">✓ صحيح</p>':'<p style="color:var(--bad)">✗ الصحيح: <b dir="ltr">'+q.w+'</b></p>';
+ fin(ok,ok?700:2000)}
+function askBuild(){
+ const q=items[i];
+ let h=`<div class="card">${hd()}<div class="q">رتّب الكلمات لتكوين جملة صحيحة</div><div class="q" style="min-height:2.4em;border-bottom:2px dashed var(--bd)">${q.sel.map(k=>q.ws[k]).join(" ")}</div><div style="direction:ltr;margin:8px 0">`;
+ q.ws.forEach((w,k)=>h+=`<button style="margin:4px" ${q.sel.includes(k)?"disabled":""} onclick="addW(${k})">${w}</button>`);
+ $("#app").innerHTML=h+`</div><div class="row"><button onclick="items[i].sel=[];askBuild()">مسح</button><button class="p" onclick="chkB()">تحقق</button></div><div id="fb"></div></div>`}
+function addW(k){if(lock)return;items[i].sel.push(k);askBuild()}
+function chkB(){
+ if(lock)return;lock=true;
+ const q=items[i],ok=q.sel.map(k=>q.ws[k]).join(" ")===q.ans;
+ $("#fb").innerHTML=ok?'<p style="color:var(--ok)">✓ صحيح</p>':'<p style="color:var(--bad)">✗ الصحيح: <b dir="ltr">'+q.ans+'</b></p>';
+ say(q.ans);fin(ok,ok?1800:3500)}
+let ST={};
+function catOf(q){return q.ty==="dict"?"dict":q.ty==="build"?"build":q.lis?"listen":q.t?"read":(q.r||q.big)?"vocab":"gram"}
+function fin(ok,t){
+ if(!retry){const k=catOf(items[i]);ST[k]=ST[k]||{c:0,t:0};ST[k].t++;if(ok){sc++;ST[k].c++}else miss.push(items[i])}
+ setTimeout(()=>{lock=false;i++;i<items.length?ask():after()},t)}
+function pick(j){
+ if(lock)return;lock=true;
+ const q=items[i],b=document.querySelectorAll(".opt");
+ b[q.a].classList.add("ok");if(j!==q.a)b[j].classList.add("bad");
+ fin(j===q.a,900)}
+function after(){
+ if(!retry&&miss.length){retry=true;items=miss;miss=[];i=0;$("#app").innerHTML=`<div class="card"><h2>مراجعة الأخطاء</h2><p>ستعيد ${items.length} من الأسئلة التي أخطأت فيها. هذه المحاولة لا تغيّر نتيجتك، لكنها تثبّت المعلومة.</p><button class="p" style="width:100%" onclick="ask()">هيا</button></div>`;return}
+ if(D[d].r.length)return readAloud(0);
+ done()}
+function readAloud(k){
+ $("#app").innerHTML=`<div class="card"><h2>اقرأ بصوت عالٍ</h2><div class="mut">نص ${k+1} من ${D[d].r.length}</div><div class="q" style="background:var(--bg);border-radius:10px;padding:10px">${D[d].r[k][0]}</div><p class="mut">اقرأ النص بصوت عالٍ مرتين، ثم استمع للقراءة الصحيحة وقارن.</p><button style="width:100%;margin:6px 0" onclick="say(D[d].r[${k}][0])">🔊 استمع</button><button class="p" style="width:100%" onclick="${k+1<D[d].r.length?"readAloud("+(k+1)+")":"done()"}">قرأته</button></div>`}
+function done0(){
+ const pc=Math.round(sc/N*100);
+ if(P[d]==null||pc>P[d])P[d]=pc;sv();
+ const ok=pc>=70;
+ const txt="عامر أنهى اليوم "+(d+1)+" ("+D[d].t+"): "+sc+"/"+N+" ("+pc+"%) "+(ok?"– اجتاز":"– يحتاج إعادة");
+ $("#app").innerHTML=`<div class="card"><h2>${ok?"أحسنت يا عامر ✓":"قريب، أعد المحاولة"}</h2><p>النتيجة: ${sc} من ${N} (${pc}%)</p>
+ <p id="sv" class="mut">جارٍ حفظ النتيجة…</p><a class="p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة عبر واتساب</a>
+ <div class="row"><button onclick="home()">الرئيسية</button><button class="p" onclick="begin(${d})">إعادة اليوم</button></div></div>`}
+function done(){
+ done0();
+ const pc=Math.round(sc/N*100);
+ const rec={who:"amer",day:d+1,title:D[d].t,score:sc,total:N,pct:pc,pass:pc>=70,cats:ST};
+ const show=ok=>{const e=$("#sv");if(e)e.textContent=ok?"تم حفظ النتيجة عند ولي الأمر ✓":"تعذّر الحفظ الآن. أرسل النتيجة عبر واتساب."};
+ if(window.saveResult)window.saveResult(rec).then(show);else show(false)
+}
+home();
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>

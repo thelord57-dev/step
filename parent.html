@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة ولي الأمر</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2230;--mut:#667085;--pri:#2457d6;--ok:#1a8f4c;--bad:#c93a3a;--bd:#e3e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p,a.p{background:var(--pri);border-color:var(--pri);color:#fff}
+a.p{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:10px 14px;margin:8px 0}
+.day{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;text-align:start}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;direction:ltr}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.q{direction:ltr;text-align:left;font-size:1.05rem;margin:8px 0}
+.fc{text-align:center;font-size:1.6rem;padding:28px 8px;direction:ltr;width:100%}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri)}
+.row{display:flex;gap:8px}.row>button{flex:1}
+ol{padding-inline-start:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة متابعة محمد وعامر</h1>
+
+<div id="app"></div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+  apiKey: "AIzaSyAeVi1y8Yxd2ULum2o6OP3zc98LeaSypfg",
+  authDomain: "step-english-ec52b.firebaseapp.com",
+  projectId: "step-english-ec52b",
+  storageBucket: "step-english-ec52b.firebasestorage.app",
+  messagingSenderId: "343410596973",
+  appId: "1:343410596973:web:4ed8bf9396ee7d4280b364"
+});
+const auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const NM={mohammed:"محمد",amer:"عامر"};
+const CN={gram:"القواعد",vocab:"المفردات",dict:"الإملاء",build:"ترتيب الجمل",read:"القراءة",listen:"الاستماع"};
+const inp="width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:6px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);direction:ltr";
+function login(m){$("#app").innerHTML=`<div class="card"><h2>دخول ولي الأمر</h2><input id="em" type="email" placeholder="البريد" style="${inp}"><input id="pw" type="password" placeholder="كلمة السر" style="${inp}"><button class="p" style="width:100%" onclick="doLogin()">دخول</button><p class="mut">${m||""}</p></div>`}
+window.doLogin=async()=>{try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(e){login("تعذّر الدخول. تأكد من البريد وكلمة السر.")}};
+window.out=()=>signOut(auth);
+onAuthStateChanged(auth,u=>u?load():login());
+const dt=r=>r.ts&&r.ts.toDate?r.ts.toDate().toLocaleDateString("ar-SA"):"الآن";
+async function load(){
+ $("#app").innerHTML='<p class="mut">جارٍ التحميل…</p>';
+ try{
+  const sn=await getDocs(query(collection(db,"results"),orderBy("ts","asc")));
+  render(sn.docs.map(d=>d.data()))
+ }catch(e){$("#app").innerHTML='<div class="card"><p>ليست لديك صلاحية قراءة النتائج، أو أن قواعد Firestore لم تُضبط بعد.</p><button onclick="out()">خروج</button></div>'}
+}
+function render(rows){
+ let h="";
+ for(const w in NM){
+  const r=rows.filter(x=>x.who===w);
+  h+=`<div class="card"><h2>${NM[w]}</h2>`;
+  if(!r.length){h+='<p class="mut">لا توجد نتائج بعد.</p></div>';continue}
+  const avg=Math.round(r.reduce((a,x)=>a+x.pct,0)/r.length),ps=r.filter(x=>x.pass).length;
+  h+=`<p>الجلسات: <b>${r.length}</b> · المتوسط: <b>${avg}%</b> · ناجحة: <b>${ps}</b><br><span class="mut">آخر جلسة: ${dt(r[r.length-1])}</span></p>`;
+  h+='<div style="display:flex;align-items:flex-end;gap:3px;height:80px;direction:ltr;margin:8px 0">';
+  r.slice(-20).forEach(x=>h+=`<div title="${x.title}: ${x.pct}%" style="flex:1;height:${Math.max(x.pct,4)}%;background:${x.pass?"var(--ok)":"var(--bad)"};border-radius:3px"></div>`);
+  h+='</div><div class="mut">آخر 20 جلسة (أخضر ناجح، أحمر يحتاج إعادة)</div>';
+  const ag={};
+  r.forEach(x=>{for(const k in (x.cats||{})){ag[k]=ag[k]||{c:0,t:0};ag[k].c+=x.cats[k].c;ag[k].t+=x.cats[k].t}});
+  h+='<h2 style="margin-top:14px">نقاط القوة والضعف</h2>';
+  Object.keys(ag).map(k=>[k,Math.round(ag[k].c/ag[k].t*100),ag[k].t]).sort((a,b)=>a[1]-b[1]).forEach(([k,p,t])=>{
+   h+=`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${CN[k]||k}${p<70&&t>=5?" ⚠️":""}</span><span class="mut">${p}% (${t} سؤالاً)</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`});
+  h+='<h2 style="margin-top:14px">آخر الجلسات</h2><table style="width:100%;border-collapse:collapse">';
+  r.slice(-8).reverse().forEach(x=>h+=`<tr><td style="padding:4px;border-bottom:1px solid var(--bd)">${x.title}</td><td style="border-bottom:1px solid var(--bd)">${x.pct}%</td><td class="mut" style="border-bottom:1px solid var(--bd)">${dt(x)}</td></tr>`);
+  h+='</table></div>'}
+ $("#app").innerHTML=h+'<button onclick="out()">تسجيل الخروج</button>'}
+</script>
+</body>
+</html>

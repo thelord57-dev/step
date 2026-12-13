@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار محمد – نحو 75 في ستيب</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2230;--mut:#667085;--pri:#2457d6;--ok:#1a8f4c;--bad:#c93a3a;--bd:#e3e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--pri:#6c93ff;--ok:#43c283;--bad:#ff7a7a;--bd:#2c3348}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p,a.p{background:var(--pri);border-color:var(--pri);color:#fff}
+a.p{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:10px 14px;margin:8px 0}
+.day{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;text-align:start}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;direction:ltr}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.q{direction:ltr;text-align:left;font-size:1.05rem;margin:8px 0}
+.fc{text-align:center;font-size:1.6rem;padding:28px 8px;direction:ltr;width:100%}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri)}
+.row{display:flex;gap:8px}.row>button{flex:1}
+ol{padding-inline-start:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>مسار محمد – نحو 75 في ستيب</h1>
+<p class="mut">20 دقيقة يومياً قواعد B2 ومفردات أكاديمية، وجلسة أسبوعية أطول للقراءة والاستماع</p>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let P={};try{P=JSON.parse(localStorage.getItem("mohammed_p")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("mohammed_p",JSON.stringify(P))}catch(e){}};
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const ROAD=["الشرط، المبني للمجهول، الكلام المنقول، المصدر والجرند، أدوات الربط","المقارنة، أدوات التعريف، الكميات، الضمائر الموصولة","الأفعال المساعدة والأزمنة التامة","التراكيب المتقدمة: القلب والتوكيد","تصحيح الأخطاء النحوية بنمط قسم التراكيب","استراتيجيات القراءة وأسئلة الاستنتاج","استراتيجيات الاستماع","تحليل الجمل والكتابة","اختبار محاكاة 1 ومراجعة الأخطاء","اختبار محاكاة 2","اختبار محاكاة 3 بزمن حقيقي","المراجعة النهائية"];
+const D=[
+{t:"الشرط (If)",w:[["assume","يفترض"],["consequence","نتيجة"],["require","يتطلب"],["significant","مهم / ملحوظ"],["avoid","يتجنب"],["achieve","يحقق"]],
+g:"الشرط الثاني (غير واقعي في الحاضر): If + past simple, would + verb. الشرط الثالث (ماضٍ لم يحدث): If + had + past participle, would have + past participle.",
+ex:["If I had more time, I would study more.","If she had left earlier, she would have caught the train."],
+q:[["If I ___ rich, I would travel the world.",["am","were","will be","would be"],1],["If she ___ harder, she would have passed.",["studied","had studied","would study","studies"],1],["We would have won if we ___ more carefully.",["played","had played","would play","have played"],1],["If he ___ the answer, he would tell us.",["knows","knew","will know","had known"],1],["What ___ you do if you lost your passport?",["will","would","did","do"],1],["Unless you ___ now, you will miss the bus.",["leave","don't leave","left","won't leave"],0],["If they ___ earlier, they wouldn't have missed the flight.",["left","had left","leave","would leave"],1],["I wish I ___ more free time.",["have","had","will have","would have"],1],["If it ___ tomorrow, we will cancel the trip.",["rains","will rain","rained","would rain"],0],["She would be happier if she ___ a different job.",["has","had","will have","have had"],1]]},
+{t:"المبني للمجهول",w:[["provide","يوفّر"],["increase","يزيد"],["benefit","فائدة"],["factor","عامل"],["issue","قضية / مشكلة"],["approach","أسلوب / منهج"]],
+g:"المبني للمجهول: be + past participle، ويتغير زمن be بحسب الزمن. مثال: was broken (ماضٍ)، has been finished (تام)، will be completed (مستقبل).",
+ex:["The window was broken yesterday.","The project will be completed next month."],
+q:[["The letter ___ yesterday.",["sent","was sent","is sent","has send"],1],["English ___ in many countries.",["speaks","is spoken","spoke","is speaking"],1],["The new bridge ___ next year.",["will build","is built","will be built","builds"],2],["The documents have already ___.",["sign","signed","been signed","being signed"],2],["The house ___ at the moment.",["is painted","is being painted","paints","was paint"],1],["The thief ___ by the police last night.",["caught","was caught","is caught","has caught"],1],["This problem must ___ before the deadline.",["solve","be solving","solved","be solved"],3],["Many jobs ___ by machines in the future.",["will replace","will be replaced","are replaced","replace"],1],["The exam results ___ tomorrow.",["announce","will announce","will be announced","are announcing"],2],["He was ___ to give a speech.",["asked","asking","ask","asks"],0]]},
+{t:"الكلام المنقول",w:[["suggest","يقترح"],["indicate","يشير إلى"],["similar","مشابه"],["different","مختلف"],["develop","يطوّر"],["environment","بيئة"]],
+g:"عند نقل الكلام نرجع الزمن خطوة للخلف: am/is → was، will → would، can → could، have → had. وفي الأسئلة نستخدم ترتيب الجملة الخبرية: He asked me where I lived.",
+ex:["She said that she was busy.","He asked me where I lived."],
+q:[["She said, “I am busy.” → She said that she ___ busy.",["is","was","were","has been"],1],["He said, “I will call you.” → He said he ___ call me.",["will","would","can","shall"],1],["“Where do you live?” → She asked me where I ___.",["live","lived","do live","living"],1],["“I have finished.” → He said he ___ finished.",["has","have","had","was"],2],["The teacher told us ___ quiet.",["be","to be","being","that be"],1],["“Don't touch it.” → He told me ___ it.",["not touch","to not touch","not to touch","don't touch"],2],["She asked if I ___ coffee.",["like","liked","likes","am liking"],1],["He said he ___ the book the day before.",["reads","had read","will read","reading"],1],["“I can swim.” → She said she ___ swim.",["can","could","may","must"],1],["They told us that they ___ arrive the next day.",["will","would","are","can"],1]]},
+{t:"المصدر والجرند",w:[["effect","تأثير"],["improve","يحسّن"],["various","متنوع"],["essential","ضروري"],["maintain","يحافظ على"],["source","مصدر"]],
+g:"بعد enjoy, avoid, suggest, deny, mind وبعد حروف الجر نستخدم V-ing. وبعد decide, hope, manage, refuse, want نستخدم to + verb.",
+ex:["She enjoys reading novels.","We decided to leave early."],
+q:[["She enjoys ___ novels.",["read","to read","reading","reads"],2],["We decided ___ early.",["leaving","to leave","leave","left"],1],["He avoided ___ the question.",["answer","to answer","answering","answered"],2],["I'm interested in ___ a new skill.",["learn","to learn","learning","learned"],2],["They hope ___ the final.",["reaching","to reach","reach","reached"],1],["She suggested ___ a break.",["to take","take","taking","took"],2],["He managed ___ the problem.",["solving","to solve","solve","solved"],1],["Thank you for ___ me.",["help","to help","helping","helped"],2],["I'm used to ___ up early.",["wake","waking","woken","be waking"],1],["She refused ___ the offer.",["accepting","to accept","accept","accepted"],1]]},
+{t:"أدوات الربط والموصولات",w:[["reduce","يقلّل"],["support","يدعم"],["relevant","ذو صلة"],["obtain","يحصل على"],["research","بحث"],["decline","ينخفض"]],
+g:"although / even though + جملة كاملة. despite / in spite of + اسم أو V-ing. whereas للمقابلة. who للأشخاص، which للأشياء، whose للملكية، where للأماكن.",
+ex:["Although it was raining, we went out.","Despite the rain, we went out."],
+q:[["___ it was raining, we went out.",["Despite","Although","However","Because"],1],["___ the rain, we went out.",["Although","Despite","Even though","Whereas"],1],["The man ___ car was stolen called the police.",["who","which","whose","whom"],2],["This is the book ___ I told you about.",["who","which","whose","where"],1],["He is rich, ___ his brother is poor.",["whereas","despite","because","unless"],0],["She studied hard; ___, she failed.",["therefore","however","because","so"],1],["The city ___ I was born is small.",["which","who","where","whose"],2],["He couldn't come ___ he was ill.",["although","because","despite","however"],1],["___ being tired, she finished the work.",["Although","In spite of","Even though","However"],1],["I like people ___ are honest.",["which","who","whose","where"],1]]},
+{t:"الجلسة الأسبوعية",wk:1,w:[],q:[],
+rd:"Online learning has expanded rapidly over the past decade. Supporters argue that it allows students to study at their own pace and gain access to resources that were previously unavailable. However, critics point out that many learners struggle to stay motivated without direct contact with teachers. As a result, several universities now combine online lectures with regular classroom sessions.",
+rq:[["What is the main idea of the text?",["Online learning has both advantages and drawbacks","Online learning is always better","Universities have stopped teaching","Teachers refuse online lessons"],0],["According to critics, what is a common problem?",["High costs","Lack of motivation","Poor internet","Too many teachers"],1],["Why do some universities combine both methods?",["To reduce students","To balance flexibility and contact","To close campuses","To avoid exams"],1],["'At their own pace' means:",["at a speed that suits them","very quickly","with a partner","for free"],0]],
+ls:"The library will close early on Thursday because of a maintenance schedule. Students who need to borrow books should visit before four o'clock. Online services will remain available all day.",
+lq:[["Why will the library close early?",["Because of a holiday","Because of maintenance","Because of an exam","Because of bad weather"],1],["What should students do before four o'clock?",["Return laptops","Borrow books","Attend a lecture","Pay fees"],1],["What will remain available?",["The cafeteria","Online services","The parking","The labs"],1]]}
+];
+const ALLW=[].concat(...D.map(d=>d.w));
+const mk=x=>{const c=x[1][x[2]];const o=sh(x[1]);return{q:x[0],o,a:o.indexOf(c)}};
+function vq(w){const o=sh([w[1]].concat(sh(ALLW.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])));return{q:"What does '"+w[0]+"' mean?",s:w[0],o,a:o.indexOf(w[1]),r:1}}
+let d=0,c=0,items=[],i=0,sc=0,lock=false,N=0,retry=false,miss=[];
+function home(){
+ let h='<div class="card"><h2>الأسبوع 1: '+ROAD[0]+'</h2>';
+ D.forEach((x,k)=>{const v=P[k];h+=`<button class="day" onclick="begin(${k})"><span>${k<5?"اليوم "+(k+1):"الجمعة"}: ${x.t}</span><span class="mut">${v==null?"":(v>=75?"✓ ":"")+v+"%"}</span></button>`});
+ h+='<p class="mut">النجاح: 75% فأكثر، وهي درجة هدفك في ستيب. أعد اليوم إن لم تبلغها.</p></div>';
+ h+='<div class="card"><h2>خطة الـ12 أسبوعاً</h2><ol>';
+ ROAD.forEach(r=>h+=`<li>${r}</li>`);
+ h+='</ol><p class="mut">خطة مبدئية تُعدَّل بحسب نتائجك. تفاصيل أقسام ستيب تؤكَّد من موقع قياس.</p></div>';
+ $("#app").innerHTML=h}
+function begin(k){d=k;c=0;if(D[k].w.length)card();else quiz()}
+function card(){
+ const w=D[d].w[c];
+ $("#app").innerHTML=`<div class="card"><div class="mut">مفردات · ${c+1} من ${D[d].w.length}</div><div class="bar"><i style="width:${c/D[d].w.length*100}%"></i></div>
+ <button class="fc" onclick="rev()" id="f">${w[0]}<br><span class="mut" style="font-size:.9rem">اضغط لإظهار المعنى</span></button>
+ <button style="width:100%;margin:8px 0" onclick="say(D[d].w[c][0])">🔊 استمع للنطق</button>
+ <div class="row"><button onclick="home()">خروج</button><button class="p" onclick="nextCard()">التالي</button></div></div>`;say(w[0])}
+function rev(){const w=D[d].w[c];$("#f").innerHTML=w[0]+'<br><span dir="rtl" style="font-size:1.2rem">'+w[1]+'</span>'}
+function nextCard(){c++;c<D[d].w.length?card():lesson()}
+function lesson(){
+ let h=`<div class="card"><h2>درس القواعد: ${D[d].t}</h2><p>${D[d].g}</p>`;
+ D[d].ex.forEach(e=>h+=`<button class="opt" onclick="say(this.textContent.slice(3))">🔊 ${e}</button>`);
+ $("#app").innerHTML=h+'<button class="p" style="width:100%;margin-top:8px" onclick="quiz()">ابدأ الأسئلة</button></div>'}
+function quiz(){
+ items=[];
+ if(D[d].wk){
+  sh(ALLW).slice(0,6).forEach(w=>items.push(vq(w)));
+  sh([].concat(...D.slice(0,5).map(x=>x.q))).slice(0,8).forEach(x=>items.push(mk(x)));
+  D[d].rq.forEach(x=>items.push(Object.assign(mk(x),{t:D[d].rd})));
+  D[d].lq.forEach(x=>items.push(Object.assign(mk(x),{t:D[d].ls,lis:1})));
+ }else{
+  sh(D[d].w).slice(0,4).forEach(w=>items.push({ty:"dict",w:w[0]}));
+  sh(D[d].w).slice(0,4).forEach(w=>items.push(vq(w)));
+  D[d].q.forEach(x=>items.push(mk(x)));
+  sh(D[d].q.filter(x=>x[0].includes("___")&&!x[0].includes("→"))).slice(0,4).forEach(x=>{const a=x[0].replace("___",x[1][x[2]]);items.push({ty:"build",ans:a,ws:sh(a.split(" "))})});
+ }
+ ST={};N=items.length;i=0;sc=0;lock=false;retry=false;miss=[];ask()}
+function hd(){return `<div class="mut">${retry?"إعادة الأخطاء · ":""}سؤال ${i+1} من ${items.length}</div><div class="bar"><i style="width:${i/items.length*100}%"></i></div>`}
+const inpS='width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;padding:10px;margin:8px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);direction:ltr';
+function ask(){
+ const q=items[i];
+ if(q.ty==="dict")return askDict();
+ if(q.ty==="build"){q.sel=[];return askBuild()}
+ let h=`<div class="card">${hd()}`;
+ if(q.t&&q.lis)h+='<button style="width:100%;margin:6px 0" onclick="say(items[i].t)">🔊 استمع إلى المقطع (يمكنك الإعادة)</button>';
+ else if(q.t)h+=`<div class="q" style="background:var(--bg);border-radius:10px;padding:10px">${q.t}</div><button onclick="say(items[i].t)">🔊 استمع للنص</button>`;
+ h+=`<div class="q">${q.q}</div>`;
+ if(!q.t)h+='<button onclick="say(items[i].s||items[i].q.replace(\'___\',\'blank\'))">🔊 استمع</button>';
+ q.o.forEach((o,j)=>h+=`<button class="opt" ${q.r?'style="direction:rtl"':''} onclick="pick(${j})">${o}</button>`);
+ $("#app").innerHTML=h+'</div>';
+ if(q.lis&&!q.heard){q.heard=1;say(q.t)}}
+function askDict(){
+ lock=false;
+ $("#app").innerHTML=`<div class="card">${hd()}<div class="q">إملاء: اكتب الكلمة التي تسمعها</div><button onclick="say(items[i].w)">🔊 استمع</button><input id="inp" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false" style="${inpS}"><button class="p" style="width:100%" onclick="chkDict()">تحقق</button><div id="fb"></div></div>`;
+ say(items[i].w)}
+function chkDict(){
+ if(lock)return;lock=true;
+ const q=items[i],ok=$("#inp").value.trim().toLowerCase()===q.w.toLowerCase();
+ $("#fb").innerHTML=ok?'<p style="color:var(--ok)">✓ صحيح</p>':'<p style="color:var(--bad)">✗ الصحيح: <b dir="ltr">'+q.w+'</b></p>';
+ fin(ok,ok?700:2000)}
+function askBuild(){
+ const q=items[i];
+ let h=`<div class="card">${hd()}<div class="q">رتّب الكلمات لتكوين جملة صحيحة</div><div class="q" style="min-height:2.4em;border-bottom:2px dashed var(--bd)">${q.sel.map(k=>q.ws[k]).join(" ")}</div><div style="direction:ltr;margin:8px 0">`;
+ q.ws.forEach((w,k)=>h+=`<button style="margin:4px" ${q.sel.includes(k)?"disabled":""} onclick="addW(${k})">${w}</button>`);
+ $("#app").innerHTML=h+`</div><div class="row"><button onclick="items[i].sel=[];askBuild()">مسح</button><button class="p" onclick="chkB()">تحقق</button></div><div id="fb"></div></div>`}
+function addW(k){if(lock)return;items[i].sel.push(k);askBuild()}
+function chkB(){
+ if(lock)return;lock=true;
+ const q=items[i],ok=q.sel.map(k=>q.ws[k]).join(" ")===q.ans;
+ $("#fb").innerHTML=ok?'<p style="color:var(--ok)">✓ صحيح</p>':'<p style="color:var(--bad)">✗ الصحيح: <b dir="ltr">'+q.ans+'</b></p>';
+ say(q.ans);fin(ok,ok?1800:3500)}
+let ST={};
+function catOf(q){return q.ty==="dict"?"dict":q.ty==="build"?"build":q.lis?"listen":q.t?"read":(q.r||q.big)?"vocab":"gram"}
+function fin(ok,t){
+ if(!retry){const k=catOf(items[i]);ST[k]=ST[k]||{c:0,t:0};ST[k].t++;if(ok){sc++;ST[k].c++}else miss.push(items[i])}
+ setTimeout(()=>{lock=false;i++;i<items.length?ask():after()},t)}
+function pick(j){
+ if(lock)return;lock=true;
+ const q=items[i],b=document.querySelectorAll(".opt");
+ b[q.a].classList.add("ok");if(j!==q.a)b[j].classList.add("bad");
+ fin(j===q.a,900)}
+function after(){
+ if(!retry&&miss.length){retry=true;items=miss;miss=[];i=0;$("#app").innerHTML=`<div class="card"><h2>مراجعة الأخطاء</h2><p>ستعيد ${items.length} من الأسئلة التي أخطأت فيها. هذه المحاولة لا تغيّر نتيجتك، لكنها تثبّت القاعدة.</p><button class="p" style="width:100%" onclick="ask()">هيا</button></div>`;return}
+ done()}
+function done0(){
+ const pc=Math.round(sc/N*100);
+ if(P[d]==null||pc>P[d])P[d]=pc;sv();
+ const ok=pc>=75;
+ const txt="محمد أنهى "+(D[d].wk?"الجلسة الأسبوعية":"اليوم "+(d+1)+" ("+D[d].t+")")+": "+sc+"/"+N+" ("+pc+"%) "+(ok?"– اجتاز":"– يحتاج إعادة");
+ $("#app").innerHTML=`<div class="card"><h2>${ok?"أحسنت يا محمد ✓":"قريب، أعد المحاولة"}</h2><p>النتيجة: ${sc} من ${N} (${pc}%)</p>
+ <p id="sv" class="mut">جارٍ حفظ النتيجة…</p><a class="p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة عبر واتساب</a>
+ <div class="row"><button onclick="home()">الرئيسية</button><button class="p" onclick="begin(${d})">إعادة</button></div></div>`}
+function done(){
+ done0();
+ const pc=Math.round(sc/N*100);
+ const rec={who:"mohammed",day:(D[d].wk?6:d+1),title:D[d].t,score:sc,total:N,pct:pc,pass:pc>=75,cats:ST};
+ const show=ok=>{const e=$("#sv");if(e)e.textContent=ok?"تم حفظ النتيجة عند ولي الأمر ✓":"تعذّر الحفظ الآن. أرسل النتيجة عبر واتساب."};
+ if(window.saveResult)window.saveResult(rec).then(show);else show(false)
+}
+home();
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>
