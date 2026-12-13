@@ -11,5 +11,11 @@ const app=initializeApp({
 const db=getFirestore(app);
 window.saveResult=async rec=>{
   try{await addDoc(collection(db,"results"),{...rec,ts:serverTimestamp(),v:1});return true}
-  catch(e){console.error(e);return false}
+  catch(e){
+    console.error(e);
+    const b=document.createElement("div");
+    b.textContent="خطأ الحفظ: "+(e.code||e.message);
+    b.style="position:fixed;bottom:0;left:0;right:0;background:#c93a3a;color:#fff;padding:10px;z-index:9;direction:ltr;font:14px sans-serif";
+    document.body.appendChild(b);
+    return false}
 };
